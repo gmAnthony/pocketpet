@@ -1,0 +1,21 @@
+{
+    "name": "pocket-pet",
+    "version": "0.1.0",
+    "description": "Pocket Pet: a Tamagotchi-style pet for micro:bit V2 with a 1.8\" colour screen",
+    "dependencies": {
+        "core": "*",
+        "pocketpet-lcd": "github:gmAnthony/pocketpet/lcd"
+    },
+    "files": [
+        "README.md",
+        "pet-state.ts",
+        "looks.ts",
+        "brain.ts",
+        "fun.ts",
+        "main.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}
