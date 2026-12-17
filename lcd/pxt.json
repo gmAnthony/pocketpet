@@ -1,0 +1,21 @@
+{
+    "name": "pocketpet-lcd",
+    "version": "0.1.0",
+    "description": "Kid-friendly blocks for the 1.8\" 160x128 ST7735S colour screen board for micro:bit V2",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "README.md",
+        "font.ts",
+        "lcd.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "license": "MIT",
+    "preferredEditor": "tsprj"
+}
