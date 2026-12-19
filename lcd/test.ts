@@ -1,4 +1,5 @@
 // Quick screen test: you should see colour bars, words, a box outline and a smiley.
+// lcd.flip(true)   // un-comment to hold the board with the buttons below the screen
 lcd.fillScreen(0x000040)
 lcd.drawRect(0, 0, 40, 20, 0xFF0000)
 lcd.drawRect(40, 0, 40, 20, 0x00FF00)

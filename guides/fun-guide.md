@@ -28,6 +28,10 @@ Buttons A and B · shake · tilt left/right/forward/back · the little speaker �
 the 5×5 red lights · the touch logo · the microphone (how loud) ·
 a timer · random numbers.
 
+⚠️ The micro:bit is held **upside down**, so tilting left reads as "right" to
+the micro:bit (and forward/back swap too). Just say which way the *player*
+tilts in your prompt, and Claude will flip it.
+
 ## How to write a great prompt
 
 1. Say **how the game starts** and **what the player does**.

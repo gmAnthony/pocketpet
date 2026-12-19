@@ -17,6 +17,9 @@ Our pet has these numbers. Use these **exact names** in your prompts.
 
 - **A** = feed  **B** = play  **A + B** = nap  **Shake** = Fun group decides
 
+We hold the micro:bit **upside down** so the buttons are below the screen.
+That means **B is on the left** and **A is on the right**.
+
 ## The screen
 
 160 dots wide, 128 dots tall. (0, 0) is the **top-left** corner.
