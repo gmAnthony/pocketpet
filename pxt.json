@@ -4,7 +4,7 @@
     "description": "Pocket Pet: a Tamagotchi-style pet for micro:bit V2 with a 1.8\" colour screen",
     "dependencies": {
         "core": "*",
-        "pocketpet-lcd": "github:gmAnthony/pocketpet/lcd"
+        "pocketpet-lcd": "github:gmAnthony/pocketpet/lcd#d89512f77fb41c3d79636362d55925dd5253299c"
     },
     "files": [
         "README.md",
