@@ -370,15 +370,17 @@ namespace lcd {
     //% blockId=pet_lcd_text block="write %text at x %x y %y colour %colour||background %background size %size"
     //% text.defl="Hello!"
     //% colour.shadow="colorNumberPicker" colour.defl=0xffffff
-    //% background.shadow="colorNumberPicker" background.defl=0x000000
+    //% background.shadow="colorNumberPicker"
     //% size.min=1 size.max=4 size.defl=1
     //% group="Words" weight=60
     //% inlineInputMode=inline expandableArgumentMode="toggle"
-    export function drawText(text: string, x: number, y: number, colour: number, background: number = -1, size: number = 1) {
+    export function drawText(text: string, x: number, y: number, colour: number, background?: number, size: number = 1) {
+        // MakeCode only allows plain numbers as defaults, so "no background" is
+        // undefined (left out) or any negative number such as -1.
         init()
         size = Math.max(1, Math.round(size))
         const fg = to565(colour)
-        const opaque = background >= 0
+        const opaque = background !== undefined && background !== null && background >= 0
         const bg = opaque ? to565(background) : 0
         let cx = Math.round(x)
         const cy = Math.round(y)
