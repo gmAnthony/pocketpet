@@ -10,6 +10,7 @@
         "README.md",
         "pet-state.ts",
         "looks.ts",
+        "cat-test.ts",
         "brain.ts",
         "fun.ts",
         "main.ts"
