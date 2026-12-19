@@ -130,56 +130,32 @@ const CAT_SLEEP_DY = 18
 /** How long the last full cat took to draw, in milliseconds. */
 let catLastDrawMs = 0
 
-/**
- * Draw part of a packed picture. Rows rowFrom..rowTo-1 and columns
- * colFrom..colTo-1. Pixels next to each other with the same colour are
- * sent as one box, which is much faster than one dot at a time.
- */
+/** Draw part of a packed picture. See-through pixels get the background colour. */
 function catDrawPart(img: Buffer, w: number, x: number, y: number, scale: number,
-    rowFrom: number, rowTo: number, colFrom: number, colTo: number) {
-    for (let r = rowFrom; r < rowTo; r++) {
-        let runStart = colFrom
-        let runColour = -1
-        for (let c = colFrom; c <= colTo; c++) {
-            let v = 0
-            if (c < colTo) {
-                const p = r * w + c
-                const b = img[p >> 1]
-                v = (p & 1) ? (b & 0x0F) : (b >> 4)
-            } else {
-                v = -1 // end of row: finish the last run
-            }
-            if (v != runColour) {
-                if (runColour > 0) {
-                    lcd.drawRect(x + runStart * scale, y + r * scale, (c - runStart) * scale, scale, CAT_PALETTE[runColour - 1])
-                }
-                runStart = c
-                runColour = v
-            }
-        }
-    }
+    rowFrom: number, rowTo: number, colFrom: number, colTo: number, background: number) {
+    lcd.drawPackedPicture(img, w, x, y, scale, rowFrom, rowTo, colFrom, colTo, CAT_PALETTE, background)
 }
 
 /** Draw the whole cat: sitting, or curled up asleep. */
-function catDraw(x: number, y: number, asleep: boolean) {
+function catDraw(x: number, y: number, asleep: boolean, background: number) {
     const start = control.millis()
     if (asleep) {
-        catDrawPart(CAT_SLEEP, CAT_SLEEP_W, x + CAT_SLEEP_DX, y + CAT_SLEEP_DY, 1, 0, CAT_SLEEP_H, 0, CAT_SLEEP_W)
+        catDrawPart(CAT_SLEEP, CAT_SLEEP_W, x + CAT_SLEEP_DX, y + CAT_SLEEP_DY, 1, 0, CAT_SLEEP_H, 0, CAT_SLEEP_W, background)
     } else {
-        catDrawPart(CAT_SIT, CAT_SIT_W, x + CAT_SIT_DX, y + CAT_SIT_DY, 1, 0, CAT_SIT_H, 0, CAT_SIT_W)
+        catDrawPart(CAT_SIT, CAT_SIT_W, x + CAT_SIT_DX, y + CAT_SIT_DY, 1, 0, CAT_SIT_H, 0, CAT_SIT_W, background)
     }
     catLastDrawMs = control.millis() - start
 }
 
 /** Open or close the eyes. Only the small eye strip is redrawn. */
-function catDrawEyes(x: number, y: number, shut: boolean) {
+function catDrawEyes(x: number, y: number, shut: boolean, background: number) {
     const ex = x + CAT_SIT_DX
     const ey = y + CAT_SIT_DY
     if (shut) {
-        catDrawPart(CAT_BLINK, CAT_BLINK_W, ex + CAT_BLINK_X, ey + CAT_BLINK_Y, 1, 0, CAT_BLINK_H, 0, CAT_BLINK_W)
+        catDrawPart(CAT_BLINK, CAT_BLINK_W, ex + CAT_BLINK_X, ey + CAT_BLINK_Y, 1, 0, CAT_BLINK_H, 0, CAT_BLINK_W, background)
     } else {
-        catDrawPart(CAT_SIT, CAT_SIT_W, ex, ey, 1,
-            CAT_BLINK_Y, CAT_BLINK_Y + CAT_BLINK_H, CAT_BLINK_X, CAT_BLINK_X + CAT_BLINK_W)
+        catDrawPart(CAT_SIT, CAT_SIT_W, ex + CAT_BLINK_X, ey + CAT_BLINK_Y, 1,
+            CAT_BLINK_Y, CAT_BLINK_Y + CAT_BLINK_H, CAT_BLINK_X, CAT_BLINK_X + CAT_BLINK_W, background)
     }
 }
 
@@ -188,14 +164,14 @@ function catDrawEyes(x: number, y: number, shut: boolean) {
 function catShowOff(background: number) {
     lcd.fillScreen(background)
     let start = control.millis()
-    catDrawPart(CAT_SIT, CAT_SIT_W, 0, 0, 2, 0, CAT_SIT_H, 0, CAT_SIT_W)
+    catDrawPart(CAT_SIT, CAT_SIT_W, 0, 0, 2, 0, CAT_SIT_H, 0, CAT_SIT_W, background)
     const bigMs = control.millis() - start
     lcd.drawText("big", 126, 50, 0x000000)
     lcd.drawText(bigMs + "ms", 126, 64, 0x000000)
     basic.pause(2500)
 
     lcd.fillScreen(background)
-    catDraw(48, 24, false)
+    catDraw(48, 24, false, background)
     lcd.drawText("small " + catLastDrawMs + "ms", 4, 110, 0x000000)
     basic.pause(2500)
 }

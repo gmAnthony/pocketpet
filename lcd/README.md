@@ -62,8 +62,9 @@ still work.
 4. **Upside down:** `lcd.flip(true)`. (The Pocket Pet project already does
    this so the buttons sit below the screen. If flipping adds a line of random
    dots on one edge, adjust `lcd.setOffset`.)
-5. **Colours look like a photo negative:** tell Claude; the ST7735 "invert"
-   command (0x21 instead of 0x20) needs flipping in `init()`.
+5. **Colours look like a photo negative** (white shows black, orange shows blue):
+   `lcd.invertColours(false)` or `lcd.invertColours(true)`. Invert is **on** by
+   default because Anthony's boards need it.
 
 All the setup blocks are under **Pet Screen → more**.
 

@@ -140,7 +140,7 @@ function looksDrawEverything() {
 /** Draw the pet with the right eyes and mouth for its mood. */
 function looksDrawPetAt(x: number, y: number) {
     if (USE_TEST_CAT) {
-        catDraw(x, y, pet.mood == "asleep")
+        catDraw(x, y, pet.mood == "asleep", looksBackground())
         return
     }
     lcd.drawSprite(looksRecolour(PET_BODY), x, y, PET_SCALE)
@@ -149,7 +149,7 @@ function looksDrawPetAt(x: number, y: number) {
 
 function looksDrawFace(x: number, y: number, eyesShut: boolean) {
     if (USE_TEST_CAT) {
-        if (pet.mood != "asleep") catDrawEyes(x, y, eyesShut)
+        if (pet.mood != "asleep") catDrawEyes(x, y, eyesShut, looksBackground())
         return
     }
     lcd.drawSprite(looksRecolour(eyesShut ? EYES_SHUT : EYES_OPEN), x + 3 * PET_SCALE, y + 4 * PET_SCALE, PET_SCALE)
