@@ -35,6 +35,10 @@ const PET_SCALE = 4
 // Set to false if you ever hold it the other way.
 const SCREEN_UPSIDE_DOWN = true
 
+// TEMPORARY TEST: show Anthony's detailed cat (cat-test.ts) instead of the blob.
+// Set to false to go back to the blob.
+const USE_TEST_CAT = true
+
 let petColour = "g"               // body colour letter. Try "p" for purple!
 
 // ---------- The pet picture (16 x 16) ----------
@@ -121,6 +125,7 @@ function looksSetup() {
     lcd.fillScreen(0x000000)
     lcd.drawText("Pocket Pet", 45, 58, LOOKS_TEXT)
     basic.pause(800)
+    if (USE_TEST_CAT) catShowOff(LOOKS_SKY)
 }
 
 function looksDrawEverything() {
@@ -134,11 +139,19 @@ function looksDrawEverything() {
 
 /** Draw the pet with the right eyes and mouth for its mood. */
 function looksDrawPetAt(x: number, y: number) {
+    if (USE_TEST_CAT) {
+        catDraw(x, y, pet.mood == "asleep")
+        return
+    }
     lcd.drawSprite(looksRecolour(PET_BODY), x, y, PET_SCALE)
     looksDrawFace(x, y, pet.mood == "asleep")
 }
 
 function looksDrawFace(x: number, y: number, eyesShut: boolean) {
+    if (USE_TEST_CAT) {
+        if (pet.mood != "asleep") catDrawEyes(x, y, eyesShut)
+        return
+    }
     lcd.drawSprite(looksRecolour(eyesShut ? EYES_SHUT : EYES_OPEN), x + 3 * PET_SCALE, y + 4 * PET_SCALE, PET_SCALE)
     let mouth = MOUTH_OK
     if (pet.mood == "happy") mouth = MOUTH_HAPPY
