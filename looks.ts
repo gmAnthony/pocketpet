@@ -31,6 +31,10 @@ const PET_X = 48                  // left edge of the pet
 const PET_Y = 20                  // top edge of the pet
 const PET_SCALE = 4
 
+// The micro:bit sits upside down so the buttons are BELOW the screen.
+// Set to false if you ever hold it the other way.
+const SCREEN_UPSIDE_DOWN = true
+
 let petColour = "g"               // body colour letter. Try "p" for purple!
 
 // ---------- The pet picture (16 x 16) ----------
@@ -112,6 +116,7 @@ function looksBackground(): number {
 }
 
 function looksSetup() {
+    lcd.flip(SCREEN_UPSIDE_DOWN)
     lcd.setBrightness(100)
     lcd.fillScreen(0x000000)
     lcd.drawText("Pocket Pet", 45, 58, LOOKS_TEXT)

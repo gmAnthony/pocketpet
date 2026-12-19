@@ -8,6 +8,9 @@
  *  Buttons A+B   -> nap time
  *  Shake         -> Fun group decides
  *
+ * We hold the micro:bit upside down (buttons below the screen), so
+ * button B is on the LEFT and button A is on the RIGHT.
+ *
  * Buttons only leave a note in "nextAction". The loop at the bottom
  * reads the note and does the work, one thing at a time, so two
  * groups never draw on the screen at the same moment.

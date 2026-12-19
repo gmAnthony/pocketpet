@@ -59,7 +59,9 @@ still work.
 2. **A line of random coloured dots along one edge:** change the offset,
    e.g. `lcd.setOffset(0, 0)` (default is x 1, y 2).
 3. **Red and blue are swapped:** `lcd.swapRedBlue(true)`.
-4. **Upside down:** `lcd.flip(true)`.
+4. **Upside down:** `lcd.flip(true)`. (The Pocket Pet project already does
+   this so the buttons sit below the screen. If flipping adds a line of random
+   dots on one edge, adjust `lcd.setOffset`.)
 5. **Colours look like a photo negative:** tell Claude; the ST7735 "invert"
    command (0x21 instead of 0x20) needs flipping in `init()`.
 
