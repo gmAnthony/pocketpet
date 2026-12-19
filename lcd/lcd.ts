@@ -29,11 +29,15 @@ namespace lcd {
     let offsetY = 2
     let madctl = 0xA0 // landscape, RGB order
     let brightness = 1023
+    // Anthony's boards show a photo negative without the ST7735 "invert" command,
+    // so it is on by default. lcd.invertColours(false) turns it off for other boards.
+    let inverted = true
 
     let started = false
     let chunk: Buffer = null
     let chunkColour = -1
     const CHUNK_PIXELS = 256
+    let windowArgs: Buffer = null
 
     // ------------------------------------------------------------------
     // Low level
@@ -58,13 +62,31 @@ namespace lcd {
         for (let i = 0; i < args.length; i++) data(args[i])
     }
 
-    /** Pick the rectangle of pixels the next pixel data goes into. */
+    /**
+     * Pick the rectangle of pixels the next pixel data goes into.
+     * This runs before every box, so it is kept short: chip-select goes low
+     * once and each set of 4 numbers is sent as one buffer.
+     */
     function setWindow(x0: number, y0: number, x1: number, y1: number) {
+        if (!windowArgs) windowArgs = pins.createBuffer(4)
         x0 += offsetX; x1 += offsetX
         y0 += offsetY; y1 += offsetY
-        commandWith(0x2A, [x0 >> 8, x0 & 0xff, x1 >> 8, x1 & 0xff])
-        commandWith(0x2B, [y0 >> 8, y0 & 0xff, y1 >> 8, y1 & 0xff])
-        command(0x2C)
+        pins.digitalWritePin(pinCS, 0)
+        pins.digitalWritePin(pinDC, 0)
+        pins.spiWrite(0x2A)
+        windowArgs[0] = x0 >> 8; windowArgs[1] = x0 & 0xff
+        windowArgs[2] = x1 >> 8; windowArgs[3] = x1 & 0xff
+        pins.digitalWritePin(pinDC, 1)
+        pins.spiTransfer(windowArgs, null)
+        pins.digitalWritePin(pinDC, 0)
+        pins.spiWrite(0x2B)
+        windowArgs[0] = y0 >> 8; windowArgs[1] = y0 & 0xff
+        windowArgs[2] = y1 >> 8; windowArgs[3] = y1 & 0xff
+        pins.digitalWritePin(pinDC, 1)
+        pins.spiTransfer(windowArgs, null)
+        pins.digitalWritePin(pinDC, 0)
+        pins.spiWrite(0x2C)
+        pins.digitalWritePin(pinCS, 1)
     }
 
     /** Send a buffer of pixel bytes in one go (much faster than byte by byte). */
@@ -144,7 +166,7 @@ namespace lcd {
             0x30, 0x30, 0x39, 0x3f, 0x00, 0x07, 0x03, 0x10])
         commandWith(0x3A, [0x05])   // 16-bit colour
         commandWith(0x36, [madctl]) // rotation + colour order
-        command(0x20)               // colours not inverted
+        command(inverted ? 0x21 : 0x20) // colour invert on/off (see invertColours)
 
         clearScreenRaw(0)
         command(0x29) // display on
@@ -193,6 +215,18 @@ namespace lcd {
     export function swapRedBlue(on: boolean) {
         madctl = on ? (madctl | 0x08) : (madctl & ~0x08)
         if (started) commandWith(0x36, [madctl])
+    }
+
+    /**
+     * Use this if colours look like a photo negative (white shows as black,
+     * orange shows as blue). Anthony's boards need it on, which is the default.
+     */
+    //% blockId=pet_lcd_invert block="invert colours %on"
+    //% on.shadow=toggleOnOff
+    //% group="Setup" weight=7 advanced=true
+    export function invertColours(on: boolean) {
+        inverted = on
+        if (started) command(on ? 0x21 : 0x20)
     }
 
     /**
@@ -506,6 +540,66 @@ namespace lcd {
             }
             if (runStart < 0) { runStart = col; runChar = ch }
             col++
+        }
+    }
+
+    /**
+     * Draw a picture stored as packed 4-bit colour numbers (two pixels per
+     * byte, high half first, rows of imgWidth pixels). 0 = see-through, which
+     * is filled with the background colour; 1, 2, 3 ... pick palette[0], [1], [2] ...
+     * Only rows rowFrom..rowTo-1 and columns colFrom..colTo-1 are drawn.
+     * The whole box goes to the screen in one go, so this is much faster
+     * than drawing lots of little boxes.
+     */
+    export function drawPackedPicture(img: Buffer, imgWidth: number, x: number, y: number, scale: number,
+        rowFrom: number, rowTo: number, colFrom: number, colTo: number,
+        palette: number[], background: number) {
+        init()
+        scale = Math.max(1, Math.round(scale))
+        x = Math.round(x); y = Math.round(y)
+        const cols = colTo - colFrom
+        const rows = rowTo - rowFrom
+        if (cols <= 0 || rows <= 0) return
+        // colour number -> two bytes for the screen
+        const hi: number[] = [], lo: number[] = []
+        const bg = to565(background)
+        hi.push(bg >> 8); lo.push(bg & 0xff)
+        for (let i = 0; i < palette.length; i++) {
+            const c = to565(palette[i])
+            hi.push(c >> 8); lo.push(c & 0xff)
+        }
+        const w = cols * scale
+        const h = rows * scale
+        if (x < 0 || y < 0 || x + w > WIDTH || y + h > HEIGHT) {
+            // partly off the screen: slower box-by-box drawing, which clips
+            for (let r = rowFrom; r < rowTo; r++) {
+                for (let c = colFrom; c < colTo; c++) {
+                    const p = r * imgWidth + c
+                    const b = img[p >> 1]
+                    let v = (p & 1) ? (b & 0x0F) : (b >> 4)
+                    if (v >= hi.length) v = 0
+                    fillRect565(x + (c - colFrom) * scale, y + (r - rowFrom) * scale, scale, scale, (hi[v] << 8) | lo[v])
+                }
+            }
+            return
+        }
+        const line = pins.createBuffer(w * 2)
+        setWindow(x, y, x + w - 1, y + h - 1)
+        for (let r = rowFrom; r < rowTo; r++) {
+            let k = 0
+            let p = r * imgWidth + colFrom
+            for (let c = 0; c < cols; c++) {
+                const b = img[p >> 1]
+                let v = (p & 1) ? (b & 0x0F) : (b >> 4)
+                if (v >= hi.length) v = 0
+                const vh = hi[v], vl = lo[v]
+                for (let s2 = 0; s2 < scale; s2++) {
+                    line[k++] = vh
+                    line[k++] = vl
+                }
+                p++
+            }
+            for (let s2 = 0; s2 < scale; s2++) sendPixels(line)
         }
     }
 }
