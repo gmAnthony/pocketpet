@@ -4,7 +4,8 @@
     "description": "Pocket Pet: a Tamagotchi-style pet for micro:bit V2 with a 1.8\" colour screen",
     "dependencies": {
         "core": "*",
-        "pocketpet-lcd": "github:gmAnthony/pocketpet/lcd#d89512f77fb41c3d79636362d55925dd5253299c"
+        "pocketpet-lcd": "github:gmanthony/pocketpet/lcd#cdcc5c7fe5b9fc77dbb6791a8cd10468a631f845",
+        "microphone": "*"
     },
     "files": [
         "README.md",
@@ -15,6 +16,10 @@
         "fun.ts",
         "main.ts"
     ],
+    "targetVersions": {
+        "target": "9.0.13",
+        "targetId": "microbit"
+    },
     "supportedTargets": [
         "microbit"
     ],
