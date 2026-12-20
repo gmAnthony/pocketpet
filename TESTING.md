@@ -47,7 +47,7 @@ Check:
 - [ ] **A**: two "nom" notes, Food bar grows
 - [ ] **B**: pet jumps 3 times with notes, then the screen comes back and Happy grows, Energy shrinks
 - [ ] **A+B**: dark background, eyes shut, "Zz"; press again to wake
-- [ ] **Shake**: silly sound
+- [ ] **Shake**: pet wobbles side to side with a silly sound
 - [ ] Leave it ~2 min: Day goes up; ignore it longer and the mood changes to "hungry" with an open mouth
 
 The on-screen simulator in MakeCode shows the buttons and sounds but **not the

@@ -37,9 +37,15 @@ function funFeedSound() {
     music.playTone(440, 120)
 }
 
-/** Shake: a silly sound. (Brain is not told, so the meters don't change.) */
+/** Shake: the pet wobbles side to side with a silly sound.
+ *  (Brain is not told, so the meters don't change.) */
 function funOnShake() {
-    music.playTone(880, 60)
-    music.playTone(660, 60)
-    music.playTone(990, 90)
+    const bg = looksBackground()
+    const tones = [880, 660, 990, 660]
+    for (let i = 0; i < 4; i++) {
+        const shift = i % 2 == 0 ? -8 : 8
+        lcd.drawRect(PET_X - 8, PET_Y, PET_SIZE + 16, PET_SIZE, bg)
+        looksDrawPetAt(PET_X + shift, PET_Y)
+        music.playTone(tones[i], 70)
+    }
 }
