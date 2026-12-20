@@ -19,11 +19,27 @@
 let nextAction = ""
 const TICK_MS = 5000        // the pet's meters change every 5 seconds
 let lastTick = control.millis()
+let lastBothHeld = -10000   // when A and B were last held down together
 
-input.onButtonPressed(Button.A, function () { nextAction = "feed" })
-input.onButtonPressed(Button.B, function () { nextAction = "play" })
-input.onButtonPressed(Button.AB, function () { nextAction = "nap" })
+// A and B on their own. Letting go of a two-button press can also count as a
+// single A or B press, so those are ignored just after both were held.
+input.onButtonPressed(Button.A, function () {
+    if (control.millis() - lastBothHeld > 400) nextAction = "feed"
+})
+input.onButtonPressed(Button.B, function () {
+    if (control.millis() - lastBothHeld > 400) nextAction = "play"
+})
 input.onGesture(Gesture.Shake, function () { nextAction = "shake" })
+
+// A+B: checked 50 times a second, so a quick press of both buttons is caught
+// even while the screen is busy drawing.
+basic.forever(function () {
+    if (input.buttonIsPressed(Button.A) && input.buttonIsPressed(Button.B)) {
+        if (control.millis() - lastBothHeld > 400) nextAction = "nap"   // once per press
+        lastBothHeld = control.millis()
+    }
+    basic.pause(20)
+})
 
 looksSetup()
 brainWorkOutMood()

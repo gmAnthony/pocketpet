@@ -75,3 +75,9 @@ All the setup blocks are under **Pet Screen → more**.
 - The board's 23LC1024 SRAM chip isn't used.
 - Font: 7×12 "Font12" from STMicroelectronics (BSD-3-Clause), via Waveshare's
   MIT-licensed PXT-WSLCD1in8 extension. Init values follow Waveshare's demo.
+
+## Changing this driver
+
+The Pocket Pet project (`../pxt.json`) pins this driver to an exact commit
+(`github:gmAnthony/pocketpet/lcd#<commit>`). Without the pin, MakeCode can keep
+using an old cached copy. After a driver change is merged, update that commit id.

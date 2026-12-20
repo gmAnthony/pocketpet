@@ -37,7 +37,7 @@ const SCREEN_UPSIDE_DOWN = true
 
 // TEMPORARY TEST: show Anthony's detailed cat (cat-test.ts) instead of the blob.
 // Set to false to go back to the blob.
-const USE_TEST_CAT = true
+const USE_TEST_CAT = false
 
 let petColour = "g"               // body colour letter. Try "p" for purple!
 
