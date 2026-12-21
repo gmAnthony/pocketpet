@@ -41,11 +41,18 @@ the board's back (pin labels) is enough for Claude to fix the driver.
 
 Check:
 
-- [ ] "Pocket Pet" splash, then the green pet with name, mood, "Day 0" and three meters
+- [ ] "Pocket Pet" splash, then the duck in Grassland, with two rows of round buttons
 - [ ] The pet blinks about every 3 seconds
-- [ ] Meters shrink a little every 5 seconds (Food fastest)
-- [ ] **A**: two "nom" notes, Food bar grows
-- [ ] **B**: "Pick a game!" shows. **B** moves the yellow box, **A** plays
+- [ ] On Stats, meters shrink a little every 5 seconds (Food fastest)
+- [ ] **B** (left) moves the yellow circle and pops up its name; **A** (right) picks
+- [ ] **Stats**: name, mood, "Day 0" and three meters. Any button goes back
+- [ ] **Food**: two "nom" notes, and the Food meter on Stats grows
+- [ ] **World**: B shows the next landscape (count how long each takes to appear), A moves in
+- [ ] **Avatar**: B shows the next pet, A picks it. The picked pet is also in the games
+- [ ] **Lights**: the screen gets dim, then bright again
+- [ ] **LED lights**: a heart shows the right way up on the micro:bit's red lights
+- [ ] Wait about a minute: weather starts by itself, with no trails left behind
+- [ ] **Games**: "Pick a game!" shows. **B** moves the yellow box, **A** plays
 - [ ] **Game of Chaos**: hold it still until the dots show, then tilt. The pet slides the way you tilt, each dot is 1 point and makes it bigger, and the red border ends the game
 - [ ] **Cactus Run**: Tap jumps, holding flies, each obstacle passed is 1 point, a bump ends it. Then the screen comes back and Happy grows, Energy shrinks
 - [ ] **A+B**: dark background, eyes shut, "Zz"; press again to wake

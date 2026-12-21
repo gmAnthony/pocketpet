@@ -15,7 +15,7 @@ Our pet has these numbers. Use these **exact names** in your prompts.
 
 ## Buttons
 
-- **A** = feed  **B** = play  **A + B** = nap  **Shake** = Fun group decides
+- **B** (left) = next button  **A** (right) = pick it  **A + B** = nap  **Shake** = Fun group decides
 
 We hold the micro:bit **upside down** so the buttons are below the screen.
 That means **B is on the left** and **A is on the right**.

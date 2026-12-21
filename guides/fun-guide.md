@@ -15,8 +15,8 @@ Brain turns the score into happiness.
 
 ## When your code runs
 
-- `funPlay()` when **B** is pressed: run a game, then `return` a score
-- `funFeedSound()` when **A** is pressed
+- `funPlay()` when **Games** is picked: run a game, then `return` a score
+- `funFeedSound()` when **Food** is picked
 - `funOnShake()` when the micro:bit is **shaken**
 
 During a game you can draw anything on the screen. When the game ends,

@@ -3,7 +3,8 @@
 **Your job:** everything you SEE on the screen: the pet, its faces, the
 meters, the colours and little animations.
 
-**Your file:** `looks.ts`
+**Your files:** `worlds.ts` (landscapes, weather), `pets.ts` (pets and colours),
+`menu.ts` (round buttons), `looks.ts` (the screens)
 
 ## The pet numbers (read them, don't change them)
 
@@ -13,7 +14,8 @@ meters, the colours and little animations.
 ## Screen facts
 
 - 160 wide × 128 tall. (0, 0) is the **top-left**.
-- The pet is a 16 × 16 picture, drawn 4 times bigger (64 × 64).
+- The picture behind the pet goes from y = 20 to y = 111. The menu is above and below it.
+- Big pets are up to about 76 dots tall. Small game pets are 16 × 16.
 - Picture letters: **k** black, **w** white, **r** red, **o** orange, **y** yellow,
   **g** green, **l** lime, **b** blue, **c** cyan, **p** purple, **i** pink,
   **n** brown, **a** gray, **s** peach, **.** see-through.
@@ -27,7 +29,7 @@ meters, the colours and little animations.
 
 ## Starter prompts (copy one, then make it yours)
 
-- "In the Looks file, make the pet's body purple instead of green."
+- "In pets.ts, make the duck purple instead of yellow."
 - "When `pet.mood` is "sad", draw a blue tear under the pet's left eye."
 - "Give the pet a party hat. Here is my 16 by 16 drawing: …"
 - "Make the background dark blue with yellow stars when the pet is asleep."
@@ -39,7 +41,7 @@ meters, the colours and little animations.
 ## Please don't…
 
 - …rename the functions Main uses: `looksSetup`, `looksDrawEverything`,
-  `looksDrawStats`, `looksAnimate`, `looksDrawPetAt`.
+  `looksDrawStats`, `looksAnimate`, `looksNext`, `looksChoose`, `looksGoHome`, `looksDrawPetAt`.
 - …change the pet numbers. That's Brain's job. Ask them!
 
 ## Prompt slip
