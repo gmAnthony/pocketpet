@@ -3,10 +3,10 @@
  *  MAIN  (Anthony's file: this joins the three groups together)
  * ============================================================
  *
- *  Button A      -> feed the pet
- *  Button B      -> play with the pet
- *  Buttons A+B   -> nap time
- *  Shake         -> Fun group decides
+ *  Button B (left)   -> next picture in the menu
+ *  Button A (right)  -> pick it
+ *  Buttons A+B       -> nap time (a shortcut)
+ *  Shake             -> Fun group decides
  *
  * We hold the micro:bit upside down (buttons below the screen), so
  * button B is on the LEFT and button A is on the RIGHT.
@@ -24,10 +24,10 @@ let lastBothHeld = -10000   // when A and B were last held down together
 // A and B on their own. Letting go of a two-button press can also count as a
 // single A or B press, so those are ignored just after both were held.
 input.onButtonPressed(Button.A, function () {
-    if (control.millis() - lastBothHeld > 400) nextAction = "feed"
+    if (control.millis() - lastBothHeld > 400) nextAction = "choose"
 })
 input.onButtonPressed(Button.B, function () {
-    if (control.millis() - lastBothHeld > 400) nextAction = "play"
+    if (control.millis() - lastBothHeld > 400) nextAction = "next"
 })
 input.onGesture(Gesture.Shake, function () { nextAction = "shake" })
 
@@ -46,8 +46,13 @@ brainWorkOutMood()
 looksDrawEverything()
 
 basic.forever(function () {
-    const action = nextAction
+    let action = nextAction
     nextAction = ""
+
+    // The menu belongs to Looks. If the kid picks a job for Brain or Fun,
+    // looksChoose() gives us its word: "feed", "nap" or "play".
+    if (action == "next") looksNext()
+    if (action == "choose") action = looksChoose()
 
     if (action == "feed") {
         brainFeed()
@@ -55,12 +60,16 @@ basic.forever(function () {
         looksDrawEverything()
     } else if (action == "play") {
         const score = funPlay()          // Fun runs a game and returns a score 0..100
+        nextAction = ""                  // forget buttons pressed during the game
         brainPlay(score)
         looksDrawEverything()
     } else if (action == "nap") {
         brainNap()
+        looksGoHome()
         looksDrawEverything()
     } else if (action == "shake") {
+        looksGoHome()
+        looksDrawEverything()
         funOnShake()
         looksDrawEverything()
     }
@@ -71,6 +80,6 @@ basic.forever(function () {
         looksDrawStats()
     }
 
-    looksAnimate()                       // little idle animation (blinking)
+    looksAnimate()                       // little idle animation (blinking, weather)
     basic.pause(100)
 })

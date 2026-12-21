@@ -4,7 +4,7 @@ A Tamagotchi-style digital pet for **micro:bit V2** with a 1.8" colour screen,
 built by a kids' STEM class (grades 2–7). The kids write prompts on paper,
 Anthony runs them with Claude, and the code lands here.
 
-![What the starter pet looks like](docs/screen-preview.png)
+![The seven pets in different worlds](docs/screen-preview.png)
 
 *(Preview rendered from the code, not a photo of the real screen.)*
 
@@ -13,9 +13,16 @@ Anthony runs them with Claude, and the code lands here.
 | Path | What it is | Who changes it |
 |---|---|---|
 | `pet-state.ts` | The shared pet numbers (`pet.hunger`, `pet.happiness`, `pet.energy`, `pet.mood`, `pet.age`, `pet.name`) | Everyone agrees first |
-| `looks.ts` | Drawing the pet, faces, meters, animations | **Looks** group |
+| `looks.ts` | The main screen, the Stats screen, choosing a world or pet | **Looks** group |
+| `worlds.ts` | The seven landscapes and the weather | **Looks** group |
+| `menu.ts` | The round menu buttons and the LED patterns | **Looks** group |
+| `pets.ts` | Every pet's name, colours and small game picture | **Looks** group |
+| `pet-pictures.ts` | The big pet pictures, as numbers | Claude, from drawings |
+| `paint.ts` | Smooth painting tools | Claude |
 | `brain.ts` | How the numbers change, and the mood | **Brain** group |
 | `fun.ts` | Mini-games, sounds, shake/tilt | **Fun** group |
+| `cactus-run.ts` | The Cactus Run game, started by `funPlay()` | **Fun** group |
+| `chaos-game.ts` | The Game of Chaos: tilt to eat dots, started by `funPlay()` | **Fun** group |
 | `main.ts` | Wires buttons to the three groups | Anthony |
 | `lcd/` | The screen driver, a separate MakeCode extension | Anthony |
 | `guides/` | One-page prompt guides for each group + a shared cheat sheet | — |
@@ -47,10 +54,15 @@ Rules that keep it simple:
 
 ## Starter behaviour
 
-- Placeholder green blob pet that blinks, with a face for each mood.
-- Food / Happy / Energy meters tick down every 5 seconds; age goes up every 2 minutes.
-- **A** feeds (+20 food, nom sound). **B** plays a placeholder "jump" game (+happiness, −energy).
-- **A+B** naps (night background, energy refills, wakes when full). **Shake** plays a silly sound.
+- **B** (left) moves along the menu, **A** (right) picks. Top row: Stats, Food, Sleep, Games, Healing, Lights, World, Shop. Bottom row: LED lights, Avatar, and nine empty circles for new ideas.
+- Healing and Shop only say "soon!": they need health and coins from the Brain group first.
+- Seven pets drawn by the class (Avatar button), each with a face for every mood. Seven worlds (World button), each with its own weather that starts at random.
+- The chosen pet and world go back to Duck and Grassland when the power goes off.
+- Food / Happy / Energy meters are on the Stats screen and tick down every 5 seconds. The paw button turns red when one is low; age goes up every 2 minutes.
+- **Food** feeds (+20 food, nom sound). **Games** opens **Pick a game** (B = next, A = play). Games add happiness and use energy:
+  - **Cactus Run**: tap to jump, hold to fly, 1 point per obstacle.
+  - **Game of Chaos**: tilt to eat dots, 1 point per dot. The pet grows, and the border ends the game.
+- **Sleep** (or **A+B**) naps (night background, energy refills, wakes when full). **Shake** plays a silly sound.
 
 ## ⚠️ Battery safety
 
