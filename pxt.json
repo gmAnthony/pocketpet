@@ -13,6 +13,7 @@
         "looks.ts",
         "cat-test.ts",
         "brain.ts",
+        "cactus-run.ts",
         "fun.ts",
         "main.ts"
     ],

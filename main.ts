@@ -55,6 +55,7 @@ basic.forever(function () {
         looksDrawEverything()
     } else if (action == "play") {
         const score = funPlay()          // Fun runs a game and returns a score 0..100
+        nextAction = ""                  // forget buttons pressed during the game
         brainPlay(score)
         looksDrawEverything()
     } else if (action == "nap") {

@@ -45,7 +45,7 @@ Check:
 - [ ] The pet blinks about every 3 seconds
 - [ ] Meters shrink a little every 5 seconds (Food fastest)
 - [ ] **A**: two "nom" notes, Food bar grows
-- [ ] **B**: pet jumps 3 times with notes, then the screen comes back and Happy grows, Energy shrinks
+- [ ] **B**: Cactus Run starts. Tap jumps, holding flies, each obstacle passed is 1 point, a bump ends it. Then the screen comes back and Happy grows, Energy shrinks
 - [ ] **A+B**: dark background, eyes shut, "Zz"; press again to wake
 - [ ] **Shake**: pet wobbles side to side with a silly sound
 - [ ] Leave it ~2 min: Day goes up; ignore it longer and the mood changes to "hungry" with an open mouth
