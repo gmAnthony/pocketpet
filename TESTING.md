@@ -54,6 +54,7 @@ Check:
 - [ ] Wait about a minute: weather starts by itself, with no trails left behind
 - [ ] **Games**: "Pick a game!" shows. **B** moves the yellow box, **A** plays
 - [ ] **Game of Chaos**: hold it still until the dots show, then tilt. The pet slides the way you tilt, each dot is 1 point and makes it bigger, and the red border ends the game
+- [ ] **Race to Win**: press A to go, then tilt left or right. The car moves to that lane and stays there. A happy face goes faster, a sad face goes back to the start, a swirly ends the game, and the finish line wins
 - [ ] **Cactus Run**: Tap jumps, holding flies, each obstacle passed is 1 point, a bump ends it. Then the screen comes back and Happy grows, Energy shrinks
 - [ ] **A+B**: dark background, eyes shut, "Zz"; press again to wake
 - [ ] **Shake**: pet wobbles side to side with a silly sound

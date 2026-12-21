@@ -23,6 +23,7 @@ Anthony runs them with Claude, and the code lands here.
 | `fun.ts` | Mini-games, sounds, shake/tilt | **Fun** group |
 | `cactus-run.ts` | The Cactus Run game, started by `funPlay()` | **Fun** group |
 | `chaos-game.ts` | The Game of Chaos: tilt to eat dots, started by `funPlay()` | **Fun** group |
+| `race-game.ts` | Race to Win: tilt to change lanes, started by `funPlay()` | **Fun** group |
 | `main.ts` | Wires buttons to the three groups | Anthony |
 | `lcd/` | The screen driver, a separate MakeCode extension | Anthony |
 | `guides/` | One-page prompt guides for each group + a shared cheat sheet | — |
@@ -62,6 +63,7 @@ Rules that keep it simple:
 - **Food** feeds (+20 food, nom sound). **Games** opens **Pick a game** (B = next, A = play). Games add happiness and use energy:
   - **Cactus Run**: tap to jump, hold to fly, 1 point per obstacle.
   - **Game of Chaos**: tilt to eat dots, 1 point per dot. The pet grows, and the border ends the game.
+  - **Race to Win**: tilt to change lanes. Happy face = faster, sad face = back to the start, swirly = game over. Reaching the finish line gives the best score.
 - **Sleep** (or **A+B**) naps (night background, energy refills, wakes when full). **Shake** plays a silly sound.
 
 ## ⚠️ Battery safety

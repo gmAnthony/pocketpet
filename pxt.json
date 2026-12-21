@@ -19,6 +19,7 @@
         "brain.ts",
         "cactus-run.ts",
         "chaos-game.ts",
+        "race-game.ts",
         "fun.ts",
         "main.ts"
     ],

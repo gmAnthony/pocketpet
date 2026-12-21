@@ -17,13 +17,14 @@
  */
 
 // The games on the "Pick a game!" screen. Each one has its own file.
-const FUN_GAMES = ["Cactus Run", "Game of Chaos"]
+const FUN_GAMES = ["Cactus Run", "Game of Chaos", "Race to Win"]
 
 /** The flag button. Pick a game, play it, and turn the points into a score from 0 to 100. */
 function funPlay(): number {
     const game = funPickGame()
     if (game == 0) return Math.min(100, cactusRun() * 10)   // 10 points or more = the best score
-    return Math.min(100, gameOfChaos() * 5)                 // 20 dots or more = the best score
+    if (game == 1) return Math.min(100, gameOfChaos() * 5)  // 20 dots or more = the best score
+    return raceToWin()                                      // win the race = the best score
 }
 
 /** Show the games. Button B moves to the next one, button A plays it. */
