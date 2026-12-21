@@ -16,19 +16,46 @@
  * Give Brain a score instead.
  */
 
-/** Button B. Placeholder game: the pet does three jumps. */
+// The games on the "Pick a game!" screen. Each one has its own file.
+const FUN_GAMES = ["Cactus Run", "Game of Chaos"]
+
+/** Button B. Pick a game, play it, and turn the points into a score from 0 to 100. */
 function funPlay(): number {
-    lcd.fillScreen(LOOKS_SKY)
-    lcd.drawText("Jump!", 62, 4, 0x000000)
-    for (let jump = 0; jump < 3; jump++) {
-        lcd.drawRect(PET_X, PET_Y - 12, PET_SIZE, PET_SIZE + 12, LOOKS_SKY)
-        looksDrawPetAt(PET_X, PET_Y - 12)
-        music.playTone(523, 120)
-        lcd.drawRect(PET_X, PET_Y - 12, PET_SIZE, PET_SIZE + 12, LOOKS_SKY)
-        looksDrawPetAt(PET_X, PET_Y)
-        music.playTone(392, 120)
+    const game = funPickGame()
+    if (game == 0) return Math.min(100, cactusRun() * 10)   // 10 points or more = the best score
+    return Math.min(100, gameOfChaos() * 5)                 // 20 dots or more = the best score
+}
+
+/** Show the games. Button B moves to the next one, button A plays it. */
+function funPickGame(): number {
+    let picked = 0
+    lcd.fillScreen(CHAOS_FLOOR)
+    chaosWriteMiddle("Pick a game!", 8, 1)
+    lcd.drawText("B: next", 6, 112, CHAOS_WORDS, CHAOS_FLOOR)
+    lcd.drawText("A: play", 105, 112, CHAOS_WORDS, CHAOS_FLOOR)
+    funDrawGames(picked)
+    while (runButtonDown()) basic.pause(20)     // wait for the player to let go of the button
+    while (true) {
+        if (input.buttonIsPressed(Button.A)) return picked
+        if (input.buttonIsPressed(Button.B)) {
+            picked = (picked + 1) % FUN_GAMES.length
+            funDrawGames(picked)
+            runBeep(660, 60)
+            while (input.buttonIsPressed(Button.B)) basic.pause(20)
+        }
+        basic.pause(20)
     }
-    return 50   // a real game would work out a score here
+}
+
+/** Write the name of every game, with a yellow box behind the picked one. */
+function funDrawGames(picked: number) {
+    for (let i = 0; i < FUN_GAMES.length; i++) {
+        const y = 36 + i * 26
+        const box = i == picked ? 0xFFE040 : CHAOS_FLOOR
+        const words = i == picked ? 0x000000 : CHAOS_WORDS
+        lcd.drawRect(16, y, 128, 20, box)
+        lcd.drawText(FUN_GAMES[i], 26, y + 4, words, box)
+    }
 }
 
 /** Button A. Two quick "nom" notes. */

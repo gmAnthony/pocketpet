@@ -45,7 +45,9 @@ Check:
 - [ ] The pet blinks about every 3 seconds
 - [ ] Meters shrink a little every 5 seconds (Food fastest)
 - [ ] **A**: two "nom" notes, Food bar grows
-- [ ] **B**: pet jumps 3 times with notes, then the screen comes back and Happy grows, Energy shrinks
+- [ ] **B**: "Pick a game!" shows. **B** moves the yellow box, **A** plays
+- [ ] **Game of Chaos**: hold it still until the dots show, then tilt. The pet slides the way you tilt, each dot is 1 point and makes it bigger, and the red border ends the game
+- [ ] **Cactus Run**: Tap jumps, holding flies, each obstacle passed is 1 point, a bump ends it. Then the screen comes back and Happy grows, Energy shrinks
 - [ ] **A+B**: dark background, eyes shut, "Zz"; press again to wake
 - [ ] **Shake**: pet wobbles side to side with a silly sound
 - [ ] Leave it ~2 min: Day goes up; ignore it longer and the mood changes to "hungry" with an open mouth
