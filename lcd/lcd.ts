@@ -602,4 +602,16 @@ namespace lcd {
             for (let s2 = 0; s2 < scale; s2++) sendPixels(line)
         }
     }
+
+    /**
+     * Send ready-made pixels straight to a box on the screen. Each pixel is two
+     * bytes in the screen's own colour format (see to565), high byte first, row
+     * by row. The box must fit on the screen. This is the fastest way to draw.
+     */
+    export function drawPixels(x: number, y: number, w: number, h: number, pixels: Buffer) {
+        if (w <= 0 || h <= 0 || x < 0 || y < 0 || x + w > WIDTH || y + h > HEIGHT) return
+        init()
+        setWindow(x, y, x + w - 1, y + h - 1)
+        sendPixels(pixels)
+    }
 }

@@ -18,9 +18,9 @@ hungry, what makes it happy, when it gets sleepy, and how it grows up.
 ## When your code runs
 
 - `brainTick()` every **5 seconds**
-- `brainFeed()` when **A** is pressed
+- `brainFeed()` when **Food** is picked
 - `brainPlay(score)` after a Fun game (score 0 to 100)
-- `brainNap()` when **A + B** are pressed
+- `brainNap()` when **Sleep** is picked (or **A + B**)
 - `brainWorkOutMood()` picks the mood word
 
 ## How to write a great prompt
