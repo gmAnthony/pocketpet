@@ -16,19 +16,10 @@
  * Give Brain a score instead.
  */
 
-/** Button B. Placeholder game: the pet does three jumps. */
+/** Button B. Play Cactus Run (the game is in cactus-run.ts). */
 function funPlay(): number {
-    lcd.fillScreen(LOOKS_SKY)
-    lcd.drawText("Jump!", 62, 4, 0x000000)
-    for (let jump = 0; jump < 3; jump++) {
-        lcd.drawRect(PET_X, PET_Y - 12, PET_SIZE, PET_SIZE + 12, LOOKS_SKY)
-        looksDrawPetAt(PET_X, PET_Y - 12)
-        music.playTone(523, 120)
-        lcd.drawRect(PET_X, PET_Y - 12, PET_SIZE, PET_SIZE + 12, LOOKS_SKY)
-        looksDrawPetAt(PET_X, PET_Y)
-        music.playTone(392, 120)
-    }
-    return 50   // a real game would work out a score here
+    const points = cactusRun()
+    return Math.min(100, points * 10)   // 10 points or more = the best score, 100
 }
 
 /** Button A. Two quick "nom" notes. */
