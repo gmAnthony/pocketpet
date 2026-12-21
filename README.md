@@ -17,6 +17,7 @@ Anthony runs them with Claude, and the code lands here.
 | `brain.ts` | How the numbers change, and the mood | **Brain** group |
 | `fun.ts` | Mini-games, sounds, shake/tilt | **Fun** group |
 | `cactus-run.ts` | The Cactus Run game, started by `funPlay()` | **Fun** group |
+| `chaos-game.ts` | The Game of Chaos: tilt to eat dots, started by `funPlay()` | **Fun** group |
 | `main.ts` | Wires buttons to the three groups | Anthony |
 | `lcd/` | The screen driver, a separate MakeCode extension | Anthony |
 | `guides/` | One-page prompt guides for each group + a shared cheat sheet | — |
@@ -50,7 +51,9 @@ Rules that keep it simple:
 
 - Placeholder green blob pet that blinks, with a face for each mood.
 - Food / Happy / Energy meters tick down every 5 seconds; age goes up every 2 minutes.
-- **A** feeds (+20 food, nom sound). **B** plays **Cactus Run**: tap to jump, hold to fly, 1 point per obstacle (+happiness, −energy).
+- **A** feeds (+20 food, nom sound). **B** opens **Pick a game** (B = next, A = play). Games add happiness and use energy:
+  - **Cactus Run**: tap to jump, hold to fly, 1 point per obstacle.
+  - **Game of Chaos**: tilt to eat dots, 1 point per dot. The pet grows, and the border ends the game.
 - **A+B** naps (night background, energy refills, wakes when full). **Shake** plays a silly sound.
 
 ## ⚠️ Battery safety
